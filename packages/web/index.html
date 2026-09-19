@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>HabitOS — Habit &amp; Daily Task Tracker</title>
+		<meta
+			name="description"
+			content="HabitOS is an offline-first habit and daily task tracker. Build streaks, run your daily checklist, and see real progress analytics — installable and fully usable without a connection."
+		/>
+
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+		<link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#14141B" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="HabitOS" />
+		<meta name="mobile-web-app-capable" content="yes" />
+
+		<meta property="og:title" content="HabitOS — Habit &amp; Daily Task Tracker" />
+		<meta
+			property="og:description"
+			content="Track habits, daily tasks, streaks and progress. Offline-first, installable, private — your data never leaves your device."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="/og-image.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link
+			rel="preload"
+			href="/fonts/inter-tight-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+
+		<style>
+			/* Painted before React mounts so there is never a white flash on launch. */
+			html,
+			body {
+				margin: 0;
+				background: #14141b;
+				color: #f4f4f6;
+			}
+			#boot {
+				position: fixed;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				background: #14141b;
+				transition: opacity 220ms ease;
+			}
+			#boot[data-hidden="true"] {
+				opacity: 0;
+				pointer-events: none;
+			}
+			#boot svg {
+				width: 68px;
+				height: 68px;
+				animation: boot-pulse 1.4s ease-in-out infinite;
+			}
+			@keyframes boot-pulse {
+				0%,
+				100% {
+					opacity: 0.45;
+					transform: scale(0.97);
+				}
+				50% {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#boot svg {
+					animation: none;
+					opacity: 1;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="boot" aria-hidden="true">
+			<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+				<circle cx="256" cy="256" r="132" fill="none" stroke="#2E2E3D" stroke-width="30" />
+				<path
+					d="M 256 124 A 132 132 0 1 1 148.5 322"
+					fill="none"
+					stroke="#7C63F0"
+					stroke-width="30"
+					stroke-linecap="round"
+				/>
+				<path
+					d="M 196 258 L 240 302 L 320 214"
+					fill="none"
+					stroke="#EDE9FE"
+					stroke-width="34"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+		</div>
+		<div id="root"></div>
+		<script type="module" src="/src/web/main.tsx"></script>
+	</body>
+</html>
